@@ -6,7 +6,7 @@ Targets on teorth/optimizationproblems `constants/89a.md` (consolidated in #460)
 | --- | --- | --- | --- |
 | [Ina2026], #397 | 0.0301388366* | `c89_w3_D24.json.gz`, emirhaninan/ramsey-multiplicity-k4 @ `397ce2b` (Zenodo 10.5281/zenodo.24517224) | `cf3f08ce…0246` |
 | [Asl2026], #402 | 0.0301388385* | `c89_stepgraphon_3840_D20.json.gz` + `automorphisms.json`, oaslam2/c89-k4-ramsey-multiplicity @ `310fb89` | `dfe3d883…fd39`, `37826c5a…4fa7` |
-| [Pat2026], #270 | 0.0301388585* | `c89_stepgraphon_D30_round2.json.gz`, vidigoat/optimization-records @ `9f82508` | `60ebbced…f8bd7` |
+| [Pat2026], #270 | 0.0301388585* | `c89_stepgraphon_D30_round2.json.gz`, vidigoat/optimization-records @ `9f82508` | `60ebbced…e7d8` |
 
 Hashes are in `SHA256SUMS.txt`. The first two agree with the hashes the claimants published.
 
