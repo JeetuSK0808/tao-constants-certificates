@@ -1,0 +1,20 @@
+self-test vs brute force over all n^4 tuples (24 cases, direct + split): mismatches = 0
+n=7680 D=16777216 mode=split
+entries off the exact sign-split form (unordered pairs): 12; d-graph max degree 164; d_ii nonzero: 0
+  p=999961: residue 951834  (4010s)
+  p=999983: residue 318682  (4010s)
+  p=999979: residue 397259  (4010s)
+  p=999959: residue 806267  (4017s)
+  p=999917: residue 98776  (3042s)
+  p=999953: residue 782195  (3045s)
+  p=999931: residue 409637  (3054s)
+  p=999907: residue 871451  (3050s)
+  p=999883: residue 248686  (4109s)
+  p=999809: residue 194459  (4106s)
+  p=999863: residue 63383  (4118s)
+  p=999853: residue 597346  (4115s)
+primes=11 + check 999809; check prime agrees: True
+c4 = 73070278155526479765345578606645339095483962096083909137/2424455836135488232949728695296387575646833376892026880000
+c4 = 0.030138836544862935
+equals the claimed fraction: True
+c4 <= printed bound 0.0301388366: True ; printed bound one unit lower holds: False
