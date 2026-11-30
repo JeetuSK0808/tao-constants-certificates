@@ -1,0 +1,2 @@
+red monomials 117, blue monomials 79, combined nonzero monomials in (x, y): 182
+max degree: x 20, y 12, total 20
