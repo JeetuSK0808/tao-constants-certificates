@@ -1,0 +1,11 @@
+#!/bin/sh
+# Needs numpy. Run ./fetch.sh first. Each line is independent.
+set -e
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=${PY:-python3}
+$PY -I -u src/k4exact.py data/c89_stepgraphon_3840_D20.json.gz orbits auts=data/automorphisms.json workers=2 \
+  6805200387067290866396884884379290943985215243/225795045135122559308049147510564660248051712000 0.0301388385 > results/pr402_orbits.txt
+$PY -I -u src/k4exact.py data/c89_stepgraphon_D30_round2.json.gz orbits auts=data/automorphisms.json workers=2 \
+  31383468324407329838135970970371081393990727093313271428891812741/1041295852679825698551191435837073366434387539971249757275291648000 0.0301388585 > results/pr270_orbits.txt
+$PY -I -u src/k4exact.py data/c89_w3_D24.json.gz split workers=4 \
+  73070278155526479765345578606645339095483962096083909137/2424455836135488232949728695296387575646833376892026880000 0.0301388366 > results/pr397_split.txt

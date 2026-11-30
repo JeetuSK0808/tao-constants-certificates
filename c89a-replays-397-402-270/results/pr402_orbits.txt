@@ -1,0 +1,18 @@
+self-test vs brute force over all n^4 tuples (24 cases, direct + split): mismatches = 0
+n=3840 D=1048576 mode=orbits
+  generators verified entrywise: 7; block orbits: 128, sizes [20, 40]
+  p=999983: residue 850241  (211s)
+  p=999979: residue 489625  (211s)
+  p=999959: residue 129716  (172s)
+  p=999961: residue 438619  (173s)
+  p=999953: residue 848023  (183s)
+  p=999931: residue 666595  (183s)
+  p=999917: residue 14067  (190s)
+  p=999907: residue 352605  (190s)
+  p=999863: residue 108073  (199s)
+  p=999883: residue 260232  (199s)
+primes=9 + check 999863; check prime agrees: True
+c4 = 6805200387067290866396884884379290943985215243/225795045135122559308049147510564660248051712000
+c4 = 0.030138838445258415
+equals the claimed fraction: True
+c4 <= printed bound 0.0301388385: True ; printed bound one unit lower holds: False
