@@ -1,0 +1,23 @@
+self-test of both counters vs brute force in exact fractions (24 random cases each, 8 with weight 0 at offset 0 and root 0): 0 mismatches
+value counts of q: {0: 496, 246857: 32, 923333: 7, 956767: 32, 1000000: 457}
+4 linear automorphisms verified entrywise; orbits on F_2^10: [1, 7, 8, 32, 32, 48, 448, 448]
+  orbit of    0 (size   1) done
+  orbit of    1 (size 448) done
+  orbit of    3 (size  48) done
+  orbit of    7 (size 448) done
+  orbit of   15 (size   7) done
+  orbit of   85 (size  32) done
+  orbit of  256 (size  32) done
+  orbit of  515 (size   8) done
+derivative per orbit, G = R_red - R_blue at the chosen point (offsets at q = 1 need G < 0, at q = 0 need G > 0):
+  orbit of    0 (size   1) q = 1      G/R_red = -3.526e-01  outward
+  orbit of    1 (size 448) q = 1      G/R_red = -8.426e-02  outward
+  orbit of    3 (size  48) q = 0      G/R_red = +5.193e-02  outward
+  orbit of    7 (size 448) q = 0      G/R_red = +5.265e-02  outward
+  orbit of   15 (size   7) fractional G/R_red = -5.235e-07  
+  orbit of   85 (size  32) fractional G/R_red = +1.677e-07  
+  orbit of  256 (size  32) fractional G/R_red = +1.081e-07  
+  orbit of  515 (size   8) q = 1      G/R_red = -3.654e-01  outward
+every offset at 0 or 1 (the in-block density at z = 0 included) has its derivative pointing outward: True
+orbit route: exact c7 = 3752023095626978190192269106093800267977896149462068074400061166057574993841778296293481440717317992274120339511265906665429077869/5764607523034234880000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  c7 * 2^20 = 0.682489025280479   bound 0.6824890253 holds: True

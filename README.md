@@ -14,6 +14,16 @@ pull request there links a pinned commit here.
 | `c1c-autocorrelation-replay-pr344-k1048576/` | C_1c (Barnard–Steinerberger autocorrelation) | Independent exact replay of the current lower bound 0.4103780000 of PR #344 (K = 2^20; two implementations, every lag) |
 | `c1a-c1d-autoconvolution-replay-pr345-346/` | C_1a (Sidon autocorrelation), C_1d (signed autoconvolution) | Independent exact replays of the upper bounds 1.5027427280 (PR #346) and 1.4546733414 (PR #345) (two implementations, every knot) |
 | `c84b-sum-product-check/` | C_84b (sum-product exponent, Erdős #52) | Interval-arithmetic recheck of the [Al26] constant: c ≈ 0.000706 at the note's parameters, below 0.000714 at the regulator limit, so 0.000719 is not reached |
+| `c1c-autocorrelation-replay-pr318-pr366/` | C_1c (Barnard–Steinerberger autocorrelation) | Independent replays of the lower bounds of PR #318 and PR #366 |
+| `c1c-pr354-tail-check/` | C_1c | Where g = T in the PR #354 piecewise-polynomial certificate |
+| `c89-k4-ramsey-multiplicity/` | C_89a (Ramsey multiplicity of K_4) | Upper bound 0.0301388794 [SK2026] |
+| `c89a-split-replay-pr380/` | C_89a | Independent replay of the upper bound of PR #380 |
+| `c89a-replays-397-402-270/` | C_89a | Independent exact replays of the upper bounds of PR #397, #402 and #270 |
+| `c89b-k5-ramsey-multiplicity/` | C_89b (Ramsey multiplicity of K_5) | Upper bound 0.0016870052 [SK2026] |
+| `c89c-k6-ramsey-multiplicity/` | C_89c (Ramsey multiplicity of K_6) | Upper bound 0.7422548616 · 2^-14 [SK2026] |
+| `c89c-replay-pr410-pr412/` | C_89c | Exact replay of the upper bounds of PR #410 and #412 |
+| `c89d-replay-dem2026/` | C_89d (Ramsey multiplicity of K_7) | Independent exact replay of the [Dem2026] upper bound 0.6825446529 · 2^-20 (PR #462) |
+| `c89d-replay-pr495/` | C_89d | Exact three-density polynomial of the [Dem2026] family; zero-download exact replay of the upper bound 0.6614986139 · 2^-20 of PR #495 |
 
 Related: the Ramsey certificate for R(3,33) ≥ 241 is archived separately on Zenodo, doi:10.5281/zenodo.23552014.
 

@@ -1,0 +1,5 @@
+polynomial: 421 red and 400 blue monomials (#495 states 421 red and 400 blue coefficients)
+#495 point (W 496309/500000, F 1, G 18003/125000): c7 * 2^20 = 0.661498613829963
+  equals the exact fraction stated in #495: True | printed bound 0.6614986139 holds: True
+0/1 Cayley graph Q' (W 1, F 1, G 0): c7 * 2^60 = 738323070976 | stated 738323070976: True
+[Dem2026] point (G at 1): 0.682544652839520
