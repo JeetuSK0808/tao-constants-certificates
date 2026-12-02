@@ -1,0 +1,1 @@
+matrix_kr vs brute force, 30 random cases (n 5..9, r 3..6, 0..3 fractional classes, diagonal -1, 0 or a class): 0 mismatches

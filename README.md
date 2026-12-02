@@ -24,6 +24,7 @@ pull request there links a pinned commit here.
 | `c89c-replay-pr410-pr412/` | C_89c | Exact replay of the upper bounds of PR #410 and #412 |
 | `c89d-replay-dem2026/` | C_89d (Ramsey multiplicity of K_7) | Independent exact replay of the [Dem2026] upper bound 0.6825446529 · 2^-20 (PR #462) |
 | `c89d-replay-pr495/` | C_89d | Exact three-density polynomial of the [Dem2026] family; zero-download exact replay of the upper bound 0.6614986139 · 2^-20 of PR #495 |
+| `c89c-replay-pr504/` | C_89c | Zero-download exact replay of the upper bound 0.7406877630 · 2^-14 of PR #504 (2048-block sign-split graphon; general rooted counter, transitivity checked entrywise) |
 
 Related: the Ramsey certificate for R(3,33) ≥ 241 is archived separately on Zenodo, doi:10.5281/zenodo.23552014.
 

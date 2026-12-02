@@ -1,0 +1,11 @@
+Q4: 6 zeros, 10 ones (stated 6 and 10); F4 inside Q4 = 1: True; psi4(dv, dv) = 0 for dv in F4: True
+W symmetric: True | diagonal all W = 0: True | class sizes in row 0 (W=0, 1, 49/113, other half of the split): [992, 992, 32, 32]
+11 maps checked to be automorphisms entrywise: True; orbit of vertex 0 has 2048 of 2048 vertices
+red: 15 tallies, 1111794647040 rooted tuples
+blue: 37 tallies, 1495453925376 rooted tuples
+#504 point (a = 49/113, b = 1): c6 = 291642684592835492281149/6451130939727446197512699904
+  c6 * 2^14 = 0.7406877629693398; equals the stated fraction 291642684592835492281149 / (113^9 2^31): True; below 0.7406877630 * 2^-14: True
+base, no split (a = b = 81/113): equals the stated 291646848250972314368829 / D: True; delta equals the stated -4163658136822087680 / D: True
+unsplit family equals the [Jac2026] polynomial f(p) = (931698 - 439335 p + ... - 20 p^9) / 2^34 at p = k/17, k = 0..16 (degree <= 15, so identical): True
+relative improvement over [Jac2026]: 1.425155e-05
+exit 0
