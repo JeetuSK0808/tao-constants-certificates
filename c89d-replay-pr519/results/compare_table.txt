@@ -1,0 +1,3 @@
+rows read from PROOF.md: 13
+red counts equal ours for e = 0..12: True
+blue counts equal ours (nonzero at e = 0, 6, 10, 12): True

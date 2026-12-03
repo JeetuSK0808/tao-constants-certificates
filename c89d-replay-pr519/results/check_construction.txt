@@ -1,0 +1,3 @@
+sha256 of the downloaded file: 17d22c005f65ff21cc906dbc4f6e240c9c61e73d0e7beb67975e4e98d9b2dd6d
+entries in the linked table: 1024
+literal red densities equal the PROOF.md rule entrywise: True

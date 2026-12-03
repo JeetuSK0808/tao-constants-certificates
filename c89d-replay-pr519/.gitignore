@@ -1,0 +1,4 @@
+src/rooted_kr
+src/cayley_kr
+src/__pycache__/
+results/rooted_cache.json.tmp

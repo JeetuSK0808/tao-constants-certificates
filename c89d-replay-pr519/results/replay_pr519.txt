@@ -1,0 +1,43 @@
+self-test of both counters vs brute force in exact fractions (24 random cases each): 0 mismatches
+entries: hard red (incl. z = 0) 496  fractional 256  hard blue 272
+h = 0 set equals the #495 switching (W, F red, G blue): True
+fractional offsets all on the blue side of that switching, none in G: True
+class sizes of #495 used here: W 7  F 32  G 32
+53 linear automorphisms verified entrywise; 14 orbits on F_2^10, sizes [1, 1, 4, 4, 6, 32, 32, 48, 128, 128, 128, 128, 192, 192]
+  orbit of    0 (size   1, w = 2) done
+  orbit of    1 (size 128, w = 2) done
+  orbit of    3 (size  48, w = 0) done
+  orbit of    5 (size 192, w = 2) done
+  orbit of    7 (size 128, w = 1) done
+  orbit of   15 (size   6, w = 2) done
+  orbit of   21 (size 128, w = 2) done
+  orbit of   23 (size 192, w = 0) done
+  orbit of   85 (size  32, w = 0) done
+  orbit of   87 (size 128, w = 1) done
+  orbit of  255 (size   1, w = 2) done
+  orbit of  256 (size  32, w = 2) done
+  orbit of  515 (size   4, w = 2) done
+  orbit of  575 (size   4, w = 2) done
+fractional pairs | red tuples | blue tuples
+   0 | 339896958976 | 4211343360
+   1 | 2816810680320 | 0
+   2 | 15138375598080 | 0
+   3 | 48136370257920 | 0
+   4 | 101850430832640 | 0
+   5 | 153203606814720 | 0
+   6 | 169464621957120 | 58958807040
+   7 | 140863434915840 | 0
+   8 | 87099719024640 | 0
+   9 | 38018686648320 | 0
+  10 | 10719657984000 | 158379540480
+  11 | 1740248186880 | 0
+  12 | 178197626880 | 176876421120
+nonzero coefficients: red 13  blue 4
+exact c7 at p = 17163/957296: 410772098688477720185298624471708176278037964674947754939602037671447954915921/651260528778402413872494412259190680594242433907567184349108634448523080104952201216
+  c7 * 2^20 = 0.661372438710972
+  equals the fraction stated in #519: True
+  rounded up, 0.661372438711 * 2^-20 is an upper bound: True
+p = 0 equals the [Dem2026] three-density polynomial of the #495 replay at (x, y, s) = (1, 1, 0): True
+lower than #495 [VH2026b] by 0.000126175118990687... * 2^-20; PR text 0.000126175118990687...: True
+lower than [Dem2026] by 0.021172214128547488... * 2^-20; PR text 0.021172214128547488...: True
+relative improvement over #495: 1.907413e-04
