@@ -1,0 +1,22 @@
+self-test vs brute force over all n^5 tuples (24 cases, direct + orbit mode): mismatches = 0
+n=256 D=36; red entries {0: 30720, 24: 1792, 35: 26880, 36: 6144}; diagonal all zero: True
+  direct: every block as first vertex, no symmetry used
+  red  p=2147483647: residue 301645335  (28s)
+  red  p=2147483629: residue 449315873  (28s)
+  red  p=2147483587: residue 1258999057  (28s)
+  red  p=2147483579: residue 1509777475  (28s)
+  red  p=2147483563: residue 152883036  (28s)
+  red  p=2147483549: residue 87035824  (32s)
+  blue p=2147483647: residue 1580683419  (102s)
+  blue p=2147483629: residue 22471333  (72s)
+  blue p=2147483587: residue 1700180284  (50s)
+  blue p=2147483579: residue 1374695017  (51s)
+  blue p=2147483563: residue 988013683  (51s)
+  blue p=2147483549: residue 401862941  (53s)
+check prime agrees: red True, blue True
+hom(K5, R) = 3471161735947257700024320   equals 256 x the stated rooted red sum: True
+hom(K5, B) = 3174007034188075210039296   equals 256 x the stated rooted blue sum: True
+c5 = 10014541091180996983/6058287395472553279488
+c5 = 0.0016530316964931392849
+equals the claimed fraction: True
+c5 < printed bound 0.001653032: True ; printed bound one unit lower (0.001653031) holds: False

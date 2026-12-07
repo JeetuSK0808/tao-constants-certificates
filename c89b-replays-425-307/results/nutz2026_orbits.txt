@@ -1,0 +1,23 @@
+self-test vs brute force over all n^5 tuples (24 cases, direct + orbit mode): mismatches = 0
+n=512 D=457; red entries {0: 122880, 141: 8192, 457: 131072}; diagonal all zero: True
+  automorphisms found and verified entrywise: 255 (of 131071 tried, 3s); block orbits: 8, sizes [64]
+  red  p=2147483647: residue 1720885399  (14s)
+  red  p=2147483629: residue 1662862978  (14s)
+  red  p=2147483587: residue 1789650846  (14s)
+  red  p=2147483579: residue 633599368  (13s)
+  red  p=2147483563: residue 497801388  (12s)
+  red  p=2147483549: residue 1264866427  (11s)
+  blue p=2147483647: residue 1507399627  (11s)
+  blue p=2147483629: residue 1093979571  (11s)
+  blue p=2147483587: residue 1327468457  (10s)
+  blue p=2147483579: residue 162688417  (10s)
+  blue p=2147483563: residue 1916295936  (11s)
+  blue p=2147483549: residue 1006137401  (11s)
+check prime agrees: red True, blue True
+hom(K5, R) = 11884168164635416357091615674057359360
+hom(K5, B) = 11166014286082804871961727190662381568
+raw total  = 23050182450718221229053342864719740928   equals the Lean total: True
+c5 = 62996970773869175491/38208246329257435856896
+c5 = 0.0016487794344445  (decimal 16487794344444988815)
+equals the claimed fraction: True
+c5 < printed bound 0.001648779435: True ; printed bound one unit lower (0.001648779434) holds: False

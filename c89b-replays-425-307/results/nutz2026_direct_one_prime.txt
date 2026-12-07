@@ -1,0 +1,2 @@
+direct, no symmetry, p=2147483647: red residue 1720885399, blue residue 1507399627 (1796s)
+red + blue matches the Lean total mod p: True
