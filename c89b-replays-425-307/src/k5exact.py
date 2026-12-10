@@ -306,8 +306,59 @@ def main_pin2026r3():
     print(f"c5 < printed bound {printed}: {c5 < pr} ; printed bound one unit lower ({float(one_lower):.9f}) holds: {c5 <= one_lower}")
 
 
+def load_pin2026(path):
+    """[Pin2026] certificate candidate.json.gz (rpinho/math-certificates @ c88a026, c89b-symmetry-break):
+    schema rational-step-graphon-v1, 192 equal blocks, red numerators over 7."""
+    import gzip
+    import json
+    with gzip.open(path, "rt") as fh:
+        d = json.load(fh)
+    assert d["schema"] == "rational-step-graphon-v1"
+    Dp = d["edge_probability_denominator"]
+    assert isinstance(Dp, int) and Dp == 7
+    wts = d["block_weights"]
+    assert len(wts) == 192 and all(isinstance(x, int) and x == 1 for x in wts), "block weights not equal"
+    rows = d["red_probability_numerators"]
+    assert len(rows) == 192 and all(len(r) == 192 for r in rows)
+    assert all(isinstance(x, int) for r in rows for x in r)
+    return np.array(rows, dtype=np.int64), Dp
+
+
+def main_pin2026(path):
+    claim = Fraction(2405659597, 1427496763392)
+    printed = "0.00168523"
+    assert all(is_prime(p) for p in PRIMES + [CHECK_PRIME])
+    cases, bad = self_test()
+    print(f"self-test vs brute force over all n^5 tuples ({cases} cases, direct + orbit mode): mismatches = {bad}")
+    assert bad == 0
+    R, Dp = load_pin2026(path)
+    B = Dp - R
+    check_matrix(R, Dp)
+    check_matrix(B, Dp)
+    n = R.shape[0]
+    vals, cnts = np.unique(R, return_counts=True)
+    print(f"n={n} D={Dp}; red entries {dict(zip(vals.tolist(), cnts.tolist()))}; diagonal all zero: {bool((np.diag(R) == 0).all())}")
+    print("  direct: every block as first vertex, no symmetry used")
+    reps = [(a, 1) for a in range(n)]
+    hr, okr = exact_hom(R, reps, Dp, "red ")
+    hb, okb = exact_hom(B, reps, Dp, "blue")
+    print(f"check prime agrees: red {okr}, blue {okb}")
+    print(f"hom(K5, R) = {hr}")
+    print(f"hom(K5, B) = {hb}")
+    c5 = Fraction(hr + hb, n ** 5 * Dp ** 10)
+    print(f"c5 = {c5.numerator}/{c5.denominator}")
+    print(f"c5 = 0.{str(c5.numerator * 10 ** 22 // c5.denominator).zfill(22)}")
+    print(f"equals the claimed fraction: {c5 == claim}")
+    pr = Fraction(printed)
+    one_lower = pr - Fraction(1, 10 ** (len(printed) - 2))
+    print(f"c5 < printed bound {printed}: {c5 < pr} ; printed bound one unit lower ({float(one_lower):.8f}) holds: {c5 <= one_lower}")
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "orbits"
+    if mode == "pin2026":
+        main_pin2026(sys.argv[2])
+        return
     if mode == "pin2026r3":
         main_pin2026r3()
         return
