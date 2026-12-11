@@ -1,0 +1,2 @@
+graphs 8, negative 0, min slack 0 = 0.000000e+00
+graphs 8, negative 8, min slack -1/100 = -1.000000e-02

@@ -1,0 +1,1 @@
+check.c and slow.py agree exactly on 17 graphs; a graph and 4 relabelings give one value

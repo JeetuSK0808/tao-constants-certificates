@@ -1,0 +1,13 @@
+n=2 classes=2 orbit_total=2 labelled=2 OK
+n=7 classes=1044 orbit_total=2097152 labelled=2097152 OK
+n=8 classes=12346 orbit_total=268435456 labelled=268435456 OK
+graphs 8, negative 0, min slack 0 = 0.000000e+00
+graphs 8, negative 8, min slack -1/100 = -1.000000e-02
+graphs 133632, negative 0, min slack 420281426482829/420000000000000000000000000 = 1.000670e-12
+graphs checked: 3160576 (12346 eight-vertex classes x 256 neighbourhoods)
+graphs with p_k - a < b: 0
+b = 25987181439/1000000000000000
+min slack p_k(H) - a(H) - b = 7564739462625047/7560000000000000000000000000 = 1.0006269130e-12, at graph code 19058921249
+so p_k(H) - a(H) >= 196463099243579462625047/7560000000000000000000000000 = 0.000025987182439627 for every H
+./run.sh (Python 3.14, Apple M5 Pro, 4 parallel parts)  315.96s user 1.61s system 296% cpu 1:47.18 total
+exit 0
