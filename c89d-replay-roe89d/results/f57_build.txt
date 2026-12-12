@@ -1,0 +1,4 @@
+types by root count: {0: 1, 2: 2, 4: 11, 6: 156}
+flags: 13226; qdash = identity for all 170 types; r square for all
+entries exactly halfway when scaled by 10^7 (rounded to even): 0
+nonzero factor rows written: 13226

@@ -1,4 +1,5 @@
-"""controls2.py cert outdir: write control certificates derived from the round-3 C6 certificate.
+"""controls2.py cert outdir slack: write control certificates derived from a certificate whose minimum slack is
+the given fraction (e.g. 112016854832021/56000000000000000000000000 for the round-3 C6 certificate).
   b_plus_slack     b raised by exactly the stated minimum slack: must hold with minimum 0
   b_plus_slack_eps b raised by the slack plus 10^-30: must fail
   scaled100        every L entry x100 and D x100 (the same certificate): must give the same minimum
@@ -8,7 +9,7 @@ from fractions import Fraction
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from certparse import parse
 C = parse(sys.argv[1]); out = sys.argv[2]
-slack = Fraction(112016854832021, 56 * 10**24)
+slack = Fraction(sys.argv[3])
 
 
 def write(path, b, D, scale):

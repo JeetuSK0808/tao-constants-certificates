@@ -1,4 +1,4 @@
-# Replay (in progress): the lower bound [Roe89d], [Pin89c] on C_89d
+# Replay: the lower bound [Roe89d], [Pin89c] on C_89d
 
 Target: the lower-bound row on `constants/89d.md` of
 [teorth/optimizationproblems](https://github.com/teorth/optimizationproblems),
@@ -14,17 +14,25 @@ The bound has three parts:
    built from the Parczyk-Pokutta-Spiegel-Szabo g_{5,7} flag vectors;
 3. a neighbourhood lemma and exact rational steps: F_{6,7} >= 108516174651/10^18, then divide by 64.
 
-**Parts 1 and 3 are replayed here. Part 2 is not yet.** It needs the PPSS data file.
+**All three are replayed here.** Parts 1 and 2 match their stated minimum slacks exactly, and the arithmetic of
+part 3 checks; the neighbourhood lemma itself was checked by hand.
 
 ## What was downloaded, and what was not used
 
-- `c89d/README.md` of [Roe89d] at `3d7a6b8` (read for the statement and the lemma; no code from that repository).
+- `c89d/README.md` of [Roe89d] at `3d7a6b8` (read for the statement, the rounding recipe and the lemma; no code,
+  Lean file or bundled data from that repository).
 - `c89c/round3/PROOF.md` and `certificates/c6_ordered_type8.cert.xz` of [Pin89c] at
   [`603b40c`](https://github.com/rpinho/math-certificates/tree/603b40c6fee0f0c8a5b6cfa2b07f6f96545fb857/c89c/round3)
   (`fetch.sh`). The certificate's SHA-256, compressed `6fc1a65e...16a3` and uncompressed `888552bb...3c94`,
   equals the values in A. Canli's #308 replay.
 
-None of either submission's scripts, Lean files, graph lists, receipts or reviews were read or run.
+- `certificates/g_57.json` of Parczyk-Pokutta-Spiegel-Szabo from their Zenodo record
+  [6602512](https://zenodo.org/records/6602512) (CC BY 4.0), as one byte range of `certificates.zip` (7.9 MB of
+  247 MB; `fetch.sh`). Its size and CRC-32 match the zip's central directory, and its SHA-256
+  `5d7b64c6...b7ba` equals the value [Roe89d] states for the copy it bundles. The format was taken from the PPSS
+  paper ([arXiv:2206.04036](https://arxiv.org/abs/2206.04036), Prop. 4.2, eq. (11)) and flagmatic notation.
+
+None of the submissions' scripts, Lean files, graph lists, receipts or reviews were read or run.
 
 ## Part 1: the K6 certificate (ordered roots, two colours)
 
@@ -57,6 +65,40 @@ extensions, divided by `C(8,t) t! C(8-t,m) C(8-t-m,m)` (`PROOF.md`).
 `112016854832021/56000000000000000000000000` (about 2.0e-12), at two classes (a graph and its complement). The
 same minimum comes out over all 1044 x 128 augmented hosts.
 
+## Part 2: the five/seven-clique certificate
+
+The claim of [Roe89d]: for every graph H on 8 vertices (edges blue),
+
+    p_ind5(H) + gamma p_K7(H) - S(H) >= L,        gamma = 982563/10^4,  L = 19779979/10^11,
+
+where `S(H)` is built from the PPSS g_{5,7} certificate by rounding its flag vectors.
+
+- The PPSS file is a flagmatic certificate ("minimize 5: density; forbid 7:...", 12338 admissible graphs on 8
+  vertices) with 170 types: 1, 2, 11 and 156 root graphs on 0, 2, 4 and 6 vertices, the same family as Pinho's
+  round 3, and 13226 flags. Every flag's root graph equals its type exactly. For every type `qdash` is the
+  identity and `r` is square, so the PPSS matrix is `Q = r r^T` and the flag vector of a flag is its row of `r`.
+- `src/ppss57.py` multiplies every entry by 10^7 and rounds to the nearest integer, ties to even, in exact
+  fractions (no entry is exactly halfway), and writes the result as a certificate in Pinho's format: ordered roots
+  (root mode 1), D = 10^7, `Q_tau = V V^T / 10^14`. Flags absent from the file are zero, as in the recipe. The
+  build is deterministic (SHA-256 of the written certificate `88ca5bcb...5ebf`).
+- `prep2.py`, `check2.c` and `slow2.py` now take the objective as a list of terms (here
+  `ind5:1,clq7:982563/10000`: independent 5-sets over C(8,5) plus gamma times 7-cliques over C(8,7)). The K6
+  results through the changed code are unchanged (`results/regression_objective_change.txt`).
+- Coverage: 169 of 170 blocks list every flag class of their type. The K6 root type lists 63 of 64; the missing
+  flag contains a K7.
+- `slow2.py` agrees exactly with `check2.c` on 10 hosts: the minimizer, its complement, a relabeling of it, the
+  empty and complete graphs, K7 plus an isolated vertex, K8 minus an edge, and 3 random graphs.
+- Controls: `L` raised by exactly the slack holds with minimum 0; raised by a further 10^-30 it fails on one
+  class; all factors and D scaled by 100 gives the same minimum; one six-root block scaled by 101/100 instead
+  fails on 3 classes.
+
+**Result: exact match with the stated minimum excess.** All 12346 classes pass. The minimum excess is
+`33269/1400000000000000` (about 2.38e-11), which is `95814720/4032000000000000000` as [Roe89d] states it,
+attained at one class (the complete graph minus the six edges inside a 4-set). The same minimum comes out over all
+1044 x 128 augmented hosts. Taking graphon expectations (the standard flag-algebra step: conditional on the
+roots, the two tails are independent, so each block's expectation is a sum of squares) gives
+`R_5 + gamma B_7 >= L`, and since gamma > 1, `F_{5,7} >= L/gamma`.
+
 ## Part 3: the deduction
 
 `src/deduce.py`, exact integers:
@@ -72,10 +114,11 @@ same minimum comes out over all 1044 x 128 augmented hosts.
 The neighbourhood lemma (README of [Roe89d], "Counting both colours at a root") was read and checked by hand,
 including the bound of the two red and the two blue terms by `R_k` and `B_l`. It is not machine-checked here.
 
-## Not yet replayed
+## Scope
 
-Part 2, `R_5 + gamma B_7 >= L + S(H)` on every 8-vertex host, built by rounding the PPSS g_{5,7} flag vectors
-(Zenodo record 6602512, `g_57.json`, CC BY 4.0). It needs that data file.
+The finite inequalities of parts 1 and 2 and the exact arithmetic of part 3 are machine-checked here. The
+graphon step from each finite inequality to its density bound, the neighbourhood lemma and the final sampling
+remark are standard or were checked by hand, not by machine.
 
 ## Reproduce
 

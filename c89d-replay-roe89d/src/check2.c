@@ -1,8 +1,9 @@
 /* check2.c: exact check of the finite flag-algebra inequality
  *
- *   M_k(H) * wK - sum_b S_b(H) * w_b >= T            for every host graph H on n vertices,
+ *   sum_j N_j(H) * w_j - sum_b S_b(H) * w_b >= T      for every host graph H on n vertices,
  *
  * with the data written by prep2.py (see there). Exact 128-bit integers; prep2.py asserts the headroom.
+ * N_j(H) counts the s_j-sets of H that are independent (kind 0), cliques (kind 1) or either (kind 2).
  *
  * S_b(H): the block reads H (colour 0) or its complement (colour 1).
  *   mode 1: sum over t-sets R and all t! orders of R whose labelled root graph equals the block's type code,
@@ -39,14 +40,13 @@ static void print128(i128 v) {
 static int pp(int i, int j) { if (i > j) { int t = i; i = j; j = t; } return j * (j - 1) / 2 + i; }
 
 typedef struct { int t, m, d, s, mode, colour, type; i128 w; unsigned char *typetab; int *table; i128 *Q; } Block;
-static int n, k, B;
-static i128 wK, T, DEN;
+static int n, B, NT, okind[8], osize[8];
+static i128 ow[8], T, DEN;
 static Block *blk;
 static char tok[256]; static FILE *pf;
 static const char *next_tok(void) { if (fscanf(pf, "%255s", tok) != 1) { fprintf(stderr, "short prep file\n"); exit(1); } return tok; }
 
 static int nsub[10], subs[10][512];
-static int ksub_count, ksub_mask[512];
 static int nperm[10], perm[10][5040][9];          /* all orders of t elements, t <= 7 */
 static int *typemap[10][10][2];                   /* mode-1 block index by (t, m, colour, type code) */
 
@@ -94,13 +94,17 @@ static i128 Sb[4096];
 static i128 evaluate(int adj0[9][9]) {
     int adjc[2][9][9];
     for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) { adjc[0][i][j] = adj0[i][j]; adjc[1][i][j] = (i != j) && !adj0[i][j]; }
-    long Mk = 0;
-    for (int c = 0; c < ksub_count; c++) {
-        int S = ksub_mask[c], v[9], q = 0;
-        for (int i = 0; i < n; i++) if (S >> i & 1) v[q++] = i;
-        int red = 0, tot = 0;
-        for (int b = 1; b < q; b++) for (int a = 0; a < b; a++) { tot++; red += adj0[v[a]][v[b]]; }
-        if (red == 0 || red == tot) Mk++;
+    i128 val = 0;
+    for (int o = 0; o < NT; o++) {
+        long N = 0; int s = osize[o];
+        for (int c = 0; c < nsub[s]; c++) {
+            int S = subs[s][c], v[9], q = 0;
+            for (int i = 0; i < n; i++) if (S >> i & 1) v[q++] = i;
+            int e = 0, tot = 0;
+            for (int b = 1; b < q; b++) for (int a = 0; a < b; a++) { tot++; e += adj0[v[a]][v[b]]; }
+            if ((okind[o] != 1 && e == 0) || (okind[o] != 0 && e == tot)) N++;
+        }
+        val += (i128)N * ow[o];
     }
     for (int bi = 0; bi < B; bi++) Sb[bi] = 0;
     /* mode-1 blocks, grouped by (t, m, colour) */
@@ -132,7 +136,6 @@ static i128 evaluate(int adj0[9][9]) {
             Sb[bi] = pairsum(b, r, R, adj, Sb[bi]);
         }
     }
-    i128 val = (i128)Mk * wK;
     for (int bi = 0; bi < B; bi++) val -= Sb[bi] * blk[bi].w;
     return val - T;
 }
@@ -145,9 +148,13 @@ static void decode(uint64_t code, int adj[9][9]) {
 int main(int argc, char **argv) {
     if (argc < 4) { fprintf(stderr, "usage\n"); return 1; }
     pf = fopen(argv[1], "r"); if (!pf) return 1;
-    n = atoi(next_tok()); k = atoi(next_tok()); B = atoi(next_tok());
-    wK = parse128(next_tok()); T = parse128(next_tok()); DEN = parse128(next_tok());
-    if (B > 4096 || n > 9) return 1;
+    n = atoi(next_tok()); B = atoi(next_tok()); NT = atoi(next_tok());
+    if (B > 4096 || n > 9 || NT < 1 || NT > 8) return 1;
+    for (int o = 0; o < NT; o++) {
+        okind[o] = atoi(next_tok()); osize[o] = atoi(next_tok()); ow[o] = parse128(next_tok());
+        if (okind[o] < 0 || okind[o] > 2 || osize[o] < 2 || osize[o] > n) return 1;
+    }
+    T = parse128(next_tok()); DEN = parse128(next_tok());
     blk = calloc(B, sizeof(Block));
     for (int bi = 0; bi < B; bi++) {
         Block *b = &blk[bi];
@@ -173,7 +180,6 @@ int main(int argc, char **argv) {
     }
     fclose(pf);
     for (int S = 0; S < (1 << n); S++) { int c = __builtin_popcount(S); subs[c][nsub[c]++] = S; }
-    for (int S = 0; S < (1 << n); S++) if (__builtin_popcount(S) == k) ksub_mask[ksub_count++] = S;
     for (int t = 0; t <= 7 && t <= n; t++) make_perms(t);
 
     i128 best = 0; uint64_t bestcode = 0; int have = 0; long neg = 0, cnt = 0, atmin = 0;

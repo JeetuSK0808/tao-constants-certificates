@@ -1,6 +1,7 @@
 certificate data/c6_ordered_type8.cert.xz: n=8 k=6 D=1000000000000 B=340 b=8280981029/250000000000000 header mode -2
 factor rows: 25230
-d_Q values: [70, 1120, 10080, 40320]  C(n,k)=28  LCM=40320
+objective: 1 * mono6-sets/C(8,6)
+d_Q values: [70, 1120, 10080, 40320]  LCM=40320
 int128 worst-case magnitude: 2^105.1
 blocks listing every class of their type: 340 of 340
 block   0: (t,m)=(0,4) mode 1 colour 0 type 0 d=11 h=1 covers 11 of 11 classes

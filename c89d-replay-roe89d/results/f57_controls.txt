@@ -1,0 +1,4 @@
+b_plus_slack: graphs 12346, negative 0, min slack 0 = 0.000000e+00
+b_plus_slack_eps: graphs 12346, negative 1, min slack -1/1000000000000000000000000000000 = -1.000000e-30
+scaled100: graphs 12346, negative 0, min slack 33269/1400000000000000 = 2.376357e-11
+block_101: graphs 12346, negative 3, min slack -5419735139653/70000000000000000000 = -7.742479e-08

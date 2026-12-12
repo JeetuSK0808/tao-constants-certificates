@@ -9,13 +9,17 @@ Colour 1: the block reads the complement of the host graph.
 
 For each block: Q_num = L^T L exactly; checks every listed flag has the block's root graph (exactly in mode 1, up to
 isomorphism in mode 0) and that no two listed flags are one class; builds the lookup table; reports coverage.
-The inequality check2.c checks for every host H on n vertices is
-    M_k(H) * wK - sum_b S_b(H) * w_b >= T,
-LCM = lcm(C(n,k), dQ_b), wK = LCM/C(n,k) * D^2, w_b = LCM/dQ_b, T = ceil(b * LCM * D^2),
-dQ_b = C(n,t) C(n-t,m) C(n-t-m,m) (times t! in mode 1). Dividing by LCM*D^2 gives p_k(H) - a(H) >= b.
-Usage: prep2.py cert out
+The objective is a list of terms c_j * N_j(H) / C(n, s_j), where N_j counts the s_j-sets of H that are
+independent ("ind"), cliques ("clq") or either ("mono"). Default (header k >= 2): the single term mono_k with c = 1,
+the monochromatic k-set density p_k of PROOF.md. An explicit objective, e.g. "ind5:1,clq7:982563/10000", needs
+header k = 0. The inequality check2.c checks for every host H on n vertices is
+    sum_j N_j(H) * w_j - sum_b S_b(H) * w_b >= T,
+LCM = lcm(C(n,s_j) den(c_j), dQ_b), w_j = c_j LCM / C(n,s_j) * D^2, w_b = LCM/dQ_b, T = ceil(b * LCM * D^2),
+dQ_b = C(n,t) C(n-t,m) C(n-t-m,m) (times t! in mode 1). Dividing by LCM*D^2 gives objective(H) - a(H) >= b.
+Usage: prep2.py cert out [objective]
 """
 import itertools, math, sys, os
+from fractions import Fraction
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from certparse import parse
 
@@ -35,11 +39,30 @@ def relabel(code, s, f):
     return out
 
 
+KINDS = {'ind': 0, 'clq': 1, 'mono': 2}
+
+
+def objective(spec, k, n):
+    if spec is None:
+        assert 2 <= k <= n
+        return [(2, k, Fraction(1))]
+    assert k == 0, 'an explicit objective needs header k = 0'
+    terms = []
+    for part in spec.split(','):
+        name, c = part.split(':')
+        kind = name.rstrip('0123456789')
+        s = int(name[len(kind):])
+        assert 2 <= s <= n
+        terms.append((KINDS[kind], s, Fraction(c)))
+    return terms
+
+
 def main():
     cert, out = sys.argv[1], sys.argv[2]
     C = parse(cert)
     n, k, D = C['n'], C['k'], C['D']
-    assert 2 <= k <= n <= 9
+    assert n <= 9
+    terms = objective(sys.argv[3] if len(sys.argv) > 3 else None, k, n)
     perm_cache = {}
 
     def perms(t, m, mode):
@@ -104,16 +127,20 @@ def main():
         dQ = math.comb(n, t) * math.comb(n - t, m) * math.comb(n - t - m, m) * (math.factorial(t) if mode == 1 else 1)
         dvals.append(dQ)
         b.update(Q=Q, table=table, typetab=typetab, dQ=dQ)
-    LCM = math.comb(n, k)
-    for dq in dvals:
+    LCM = 1
+    for dq in [math.comb(n, s) * c.denominator for _, s, c in terms] + dvals:
         LCM = LCM * dq // math.gcd(LCM, dq)
     D2 = D * D
-    wK = LCM // math.comb(n, k) * D2
+    wts = [c.numerator * (LCM // (math.comb(n, s) * c.denominator)) * D2 for _, s, c in terms]
     T = -(-(C['bn'] * LCM * D2) // C['bd'])
-    worst = math.comb(n, k) * wK + sum(LCM * max(abs(x) for r in b['Q'] for x in r) for b in C['blocks']) + T
+    worst = sum(math.comb(n, s) * abs(w) for (_, s, _), w in zip(terms, wts)) \
+        + sum(LCM * max(abs(x) for r in b['Q'] for x in r) for b in C['blocks']) + abs(T)
     assert worst < 2 ** 126, 'int128 headroom'
     with open(out, 'w') as fh:
-        fh.write('%d %d %d\n%d\n%d\n%d\n' % (n, k, C['B'], wK, T, LCM * D2))
+        fh.write('%d %d %d\n' % (n, C['B'], len(terms)))
+        for (kind, s, _), w in zip(terms, wts):
+            fh.write('%d %d %d\n' % (kind, s, w))
+        fh.write('%d\n%d\n' % (T, LCM * D2))
         for b in C['blocks']:
             fh.write('%d %d %d %d %d %d %d\n' % (b['t'], b['m'], b['d'], LCM // b['dQ'], b['mode'], b['colour'], b['type']))
             if b['mode'] == 0:
@@ -125,7 +152,8 @@ def main():
         fh.write('%d %d %d %d\n' % (C['bn'], C['bd'], LCM * D2, T))
     print('certificate %s: n=%d k=%d D=%d B=%d b=%d/%d header mode %d' % (cert, n, k, D, C['B'], C['bn'], C['bd'], C['mode']))
     print('factor rows: %d' % sum(b['h'] for b in C['blocks']))
-    print('d_Q values: %s  C(n,k)=%d  LCM=%d' % (sorted(set(dvals)), math.comb(n, k), LCM))
+    print('objective: %s' % ' + '.join('%s * %s%d-sets/C(%d,%d)' % (c, ['ind', 'clq', 'mono'][kind], s, n, s) for kind, s, c in terms))
+    print('d_Q values: %s  LCM=%d' % (sorted(set(dvals)), LCM))
     print('int128 worst-case magnitude: 2^%.1f' % math.log2(worst))
     full = sum(1 for r in report if r.split('covers ')[1].split(' of ')[0] == r.split(' of ')[1].split(' ')[0])
     print('blocks listing every class of their type: %d of %d' % (full, len(report)))

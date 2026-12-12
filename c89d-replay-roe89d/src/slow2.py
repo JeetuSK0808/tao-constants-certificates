@@ -4,7 +4,9 @@ definitions in PROOF.md (c89c round 3), in exact fractions. It shares no code wi
     block's root mode, looked up among the listed codes) instead of a canonical-form table;
   * Q_ij = sum_r L_ri L_rj / D^2 is formed on demand as a Fraction;
   * root sets, root orders, extensions and k-sets come from itertools; each block is evaluated on its own.
-Usage: slow2.py cert codes.txt   (prints one exact value per host code)
+The objective: monochromatic k-sets (header k >= 2), or an explicit list such as "ind5:1,clq7:982563/10000"
+(header k = 0): c times the fraction of s-sets that are independent (ind), cliques (clq) or either (mono).
+Usage: slow2.py cert codes.txt [objective]   (prints one exact value per host code)
 """
 import itertools, sys, os
 from fractions import Fraction
@@ -30,6 +32,15 @@ def code_of(adj, verts):
 def main():
     C = parse(sys.argv[1])
     n, k, D, b = C['n'], C['k'], C['D'], Fraction(C['bn'], C['bd'])
+    if len(sys.argv) > 3:
+        assert k == 0
+        terms = []
+        for part in sys.argv[3].split(','):
+            name, c = part.split(':')
+            kind = name.rstrip('0123456789')
+            terms.append(({'ind': {0}, 'clq': {1}, 'mono': None}[kind], int(name[len(kind):]), Fraction(c)))
+    else:
+        terms = [(None, k, Fraction(1))]
     prepared = []
     for blk in C['blocks']:
         t, m, mode = blk['t'], blk['m'], blk['mode']
@@ -74,8 +85,13 @@ def main():
                 if code >> bit(i, j) & 1:
                     adj[i][j] = adj[j][i] = 1
         comp = [[int(i != j and not adj[i][j]) for j in range(n)] for i in range(n)]
-        mono = sum(1 for S in itertools.combinations(range(n), k)
-                   if len({adj[x][y] for x, y in itertools.combinations(S, 2)}) == 1)
+        obj = Fraction(0)
+        for want, s, c in terms:
+            hits = 0
+            for S in itertools.combinations(range(n), s):
+                cols = {adj[x][y] for x, y in itertools.combinations(S, 2)}
+                hits += (len(cols) == 1) if want is None else (cols == want)
+            obj += c * Fraction(hits, comb(n, s))
         a = Fraction(0)
         for t, m, mode, colour, type_code, type_perms, index_of, q, dQ in prepared:
             g = comp if colour else adj
@@ -98,7 +114,7 @@ def main():
                             if ib is not None:
                                 tot += q(ia, ib)
             a += tot / dQ
-        print(code, Fraction(mono, comb(n, k)) - a - b, flush=True)
+        print(code, obj - a - b, flush=True)
 
 
 if __name__ == '__main__':

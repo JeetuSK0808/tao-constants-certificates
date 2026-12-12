@@ -1,0 +1,5 @@
+graphs 12346, negative 0, min slack 33269/1400000000000000 = 2.376357e-11
+graphs 12346 negative 0 min_slack_num 11976840000 den 504000000000000000000 at 31965183 (attained 1 times)
+cross-check over 1044 x 128 augmented hosts:
+graphs 133632, negative 0, min slack 33269/1400000000000000 = 2.376357e-11
+graphs 133632 negative 0 min_slack_num 11976840000 den 504000000000000000000 at 266575359 (attained 2 times)

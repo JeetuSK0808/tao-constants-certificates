@@ -1,0 +1,6 @@
+K6 results after the objective was generalized (prep2.py/check2.c take a list of objective terms; mono6 here).
+round-2 c6_8, new code:      graphs 133632, negative 0, min slack 420281426482829/420000000000000000000000000 = 1.000670e-12
+round-2 c6_8, committed:     graphs 133632, negative 0, min slack 420281426482829/420000000000000000000000000 = 1.000670e-12
+round-3 order 8, new code:   graphs 12346, negative 0, min slack 112016854832021/56000000000000000000000000 = 2.000301e-12
+round-3 order 8, committed:  graphs 12346, negative 0, min slack 112016854832021/56000000000000000000000000 = 2.000301e-12
+K6 list values identical to the committed run
