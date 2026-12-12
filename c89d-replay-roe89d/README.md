@@ -95,7 +95,9 @@ where `S(H)` is built from the PPSS g_{5,7} certificate by rounding its flag vec
 **Result: exact match with the stated minimum excess.** All 12346 classes pass. The minimum excess is
 `33269/1400000000000000` (about 2.38e-11), which is `95814720/4032000000000000000` as [Roe89d] states it,
 attained at one class (the complete graph minus the six edges inside a 4-set). The same minimum comes out over all
-1044 x 128 augmented hosts. Taking graphon expectations (the standard flag-algebra step: conditional on the
+1044 x 128 augmented hosts. The exact sum of the excess over the 12346 class representatives is
+`660054890858414853396 / (8! 10^14)` (`results/f57_sum.txt`), the same number A. Canli reports in his independent
+replay on #618 (posted 12 Dec 2026; only his comment was read, none of his code). Taking graphon expectations (the standard flag-algebra step: conditional on the
 roots, the two tails are independent, so each block's expectation is a sum of squares) gives
 `R_5 + gamma B_7 >= L`, and since gamma > 1, `F_{5,7} >= L/gamma`.
 

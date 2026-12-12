@@ -1,0 +1,1 @@
+sum of the excess over the 12346 class representatives, times 8! 10^14: 660054890858414853396

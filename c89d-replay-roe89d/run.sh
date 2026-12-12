@@ -37,6 +37,8 @@ $P -I src/prep2.py work/f57.cert work/f57.prep "$OBJ" > results/prep_f57.txt
 ./work/check2 work/f57.prep all work/reps8.txt > work/f57.out
 ./work/check2 work/f57.prep aug work/reps7.txt > work/f57.aug.out
 { $P -I src/slack.py work/f57.prep.meta work/f57.out; cat work/f57.out; echo "cross-check over 1044 x 128 augmented hosts:"; $P -I src/slack.py work/f57.prep.meta work/f57.aug.out; cat work/f57.aug.out; } | tee results/f57_order8.txt
+./work/check2 work/f57.prep sum work/reps8.txt > work/f57.sum.out
+$P -I -c 'import sys; from fractions import Fraction as F; t = open(sys.argv[1]).read().split(); i = t.index("sum_slack_num"); print("sum of the excess over the 12346 class representatives, times 8! 10^14:", F(int(t[i+1]), int(t[i+3])) * 40320 * 10**14)' work/f57.sum.out | tee results/f57_sum.txt
 ./work/check2 work/f57.prep list tests/sample8_f57.txt > work/f57.list.out
 $P -I src/slow2.py work/f57.cert tests/sample8_f57.txt "$OBJ" > work/f57.slow.out
 $P -I src/compare2.py work/f57.prep.meta work/f57.list.out work/f57.slow.out | tee results/f57_slow2_vs_check2.txt

@@ -187,7 +187,7 @@ int main(int argc, char **argv) {
     int part = 0, np = 1;
     if (!strcmp(argv[2], "aug") && argc > 5) { part = atoi(argv[4]); np = atoi(argv[5]); }
     FILE *rf = fopen(argv[3], "r"); if (!rf) return 1;
-    unsigned long long rep; long ri = 0;
+    unsigned long long rep; long ri = 0; i128 sum = 0;
     while (fscanf(rf, "%llu", &rep) == 1) {
         if (!strcmp(argv[2], "aug")) {
             if (ri++ % np != part) continue;
@@ -204,12 +204,13 @@ int main(int argc, char **argv) {
             decode(rep, adj);
             i128 v = evaluate(adj);
             if (!strcmp(argv[2], "list")) { printf("value %llu ", rep); print128(v); printf("\n"); }
-            cnt++; if (v < 0) neg++;
+            cnt++; if (v < 0) neg++; sum += v;
             if (!have || v < best) { best = v; bestcode = rep; have = 1; atmin = 1; } else if (v == best) atmin++;
         }
     }
     fclose(rf);
     printf("graphs %ld negative %ld min_slack_num ", cnt, neg); print128(best);
     printf(" den "); print128(DEN); printf(" at %llu (attained %ld times)\n", (unsigned long long)bestcode, atmin);
+    if (!strcmp(argv[2], "sum")) { printf("sum_slack_num "); print128(sum); printf(" den "); print128(DEN); printf("\n"); }
     return neg ? 2 : 0;
 }
