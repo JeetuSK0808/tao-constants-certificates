@@ -1,0 +1,15 @@
+match    certificates/cert_B6_R6free.json
+match    certificates/cert_F37.json
+match    certificates/cert_F47.json
+match    certificates/cert_F57_g05.json
+match    certificates/cert_F57_g0534.json
+match    certificates/cert_F57_g1.json
+match    certificates/cert_F57_g2.json
+match    certificates/cert_F66_b035.json
+match    certificates/cert_F66_b045.json
+match    certificates/cert_F66_b050.json
+match    certificates/cert_F66_b060.json
+match    certificates/cert_F67_nbhd.json
+match    certificates/cert_c6_n7.json
+match    data/n7_flag_tables.txt
+not downloaded (not used): data/n7_ramsey_dens.tsv
